@@ -1,7 +1,12 @@
-﻿# AI Financial Consultant
+# AI Financial Consultant
 
-> **Explainable, actuarially grounded German household finance planning engine.**  
-> Built with **React 19**, **FastAPI**, **SQLAlchemy 2.0 Async**, **Alembic**, and **Zustand**.
+A household finance simulator for exploring how changes to income, savings, or retirement assumptions affect a German household. The React interface keeps what-if scenarios separate from the saved profile. A Python API calculates the planning results.
+
+## Explore the project
+
+- [Local setup and verification](#8-local-setup--verification) covers the API, frontend, database migrations, and test commands.
+- [Profile and scenario state](#4-state-management-profiles-vs-scenarios) explains how a user can preview changes before applying them.
+- The [financial model register](docs/model-register.md) documents assumptions and validation limits for the calculations.
 
 ---
 
