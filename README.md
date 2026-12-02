@@ -8,6 +8,15 @@ A household finance simulator for exploring how changes to income, savings, or r
 - [Profile and scenario state](#4-state-management-profiles-vs-scenarios) explains how a user can preview changes before applying them.
 - The [financial model register](docs/model-register.md) documents assumptions and validation limits for the calculations.
 
+### Engineering walkthrough
+
+| What to inspect | Source |
+| --- | --- |
+| FastAPI entry point and calculation modules | [API entry point](backend/main.py), [investment engine](backend/investment_engine.py) |
+| Refresh-token rotation and its regression coverage | [Authentication routes](backend/routers/auth.py), [session rotation tests](backend/tests/test_session_rotation.py) |
+| PostgreSQL schema changes and integration coverage | [Alembic revisions](backend/migrations/versions/), [PostgreSQL integration tests](backend/tests/test_postgres_integration.py) |
+| Backend, frontend and browser checks | [GitHub Actions workflow](.github/workflows/ci.yml) |
+
 ---
 
 ## 1. System Overview & Philosophy
