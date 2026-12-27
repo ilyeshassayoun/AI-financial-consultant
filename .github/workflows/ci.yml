@@ -72,8 +72,13 @@ jobs:
         run: npm run test
       - name: Lint
         run: npm run lint
-      - name: Build
-        run: npm run build
+      - name: Build and verify Netlify routes
+        env:
+          API_ORIGIN: https://api.example.com
+        run: |
+          npm run build:netlify
+          grep -Fx '/api/* https://api.example.com/api/:splat 200!' dist/_redirects
+          tail -1 dist/_redirects | grep -Fx '/* /index.html 200'
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run browser tests

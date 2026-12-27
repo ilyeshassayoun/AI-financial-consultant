@@ -4,6 +4,8 @@ A household finance simulator for exploring how changes to income, savings, or r
 
 ## Explore the project
 
+- [Deploy to Netlify](SETUP.md#netlify-deployment) with a separate FastAPI service.
+
 - [Local setup and verification](#8-local-setup--verification) covers the API, frontend, database migrations, and test commands.
 - [Profile and scenario state](#4-state-management-profiles-vs-scenarios) explains how a user can preview changes before applying them.
 - The [financial model register](docs/model-register.md) documents assumptions and validation limits for the calculations.

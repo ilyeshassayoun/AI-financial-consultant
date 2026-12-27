@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:netlify": "vite build && node netlify-routes.js",
     "lint": "oxlint",
     "test": "vitest run",
     "test:watch": "vitest",

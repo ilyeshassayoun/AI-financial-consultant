@@ -1,4 +1,4 @@
-﻿#!/bin/sh
+#!/bin/sh
 set -e
 
 # Production must use a stable secret so sessions survive restarts and tokens
@@ -32,7 +32,7 @@ else
     echo "DATABASE_URL not configured for remote database; skipping startup migrations."
 fi
 
-# Dynamic PORT provided by Railway / cloud container environment
+# Dynamic PORT provided by the cloud container environment
 PORT="${PORT:-8000}"
 echo "Starting Uvicorn web server on port $PORT..."
 # Rate limiting and lightweight metrics are process-local today. Default to a
