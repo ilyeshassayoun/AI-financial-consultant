@@ -253,7 +253,7 @@ def _deterministic_advisory_reply(question: str, context: str, statutory_notes: 
 
     modeled_facts = "\n".join(f"- {line}" for line in selected_lines)
     return (
-        "### Model-grounded explanation\n\n"
+        "### Model-grounded explanation by Ilyes AI\n\n"
         f"You asked: *\"{question}\"*\n\n"
         "The current plan contains these relevant modeled results:\n"
         f"{modeled_facts}\n\n"
