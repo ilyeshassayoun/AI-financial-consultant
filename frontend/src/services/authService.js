@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+import { API_BASE } from './apiBase.js';
 
 export class AuthApiError extends Error {
   constructor(message, status = 0, detail = null) {

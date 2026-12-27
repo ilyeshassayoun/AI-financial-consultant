@@ -8,6 +8,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // OAuth callbacks and health checks must reach the server.
+        navigateFallbackDenylist: [/^\/(api|health)(\/|\?|$)/],
+      },
       devOptions: {
         // A development service worker caches stale chunks between UI iterations.
         // Production keeps the auto-updating offline shell.

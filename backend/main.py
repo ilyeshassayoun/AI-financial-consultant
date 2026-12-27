@@ -75,6 +75,8 @@ def _cache_control_for_path(path: str, content_type: str = "") -> str | None:
 
 def _safe_frontend_path(root: str, requested_path: str) -> str | None:
     """Resolve a static path only when it remains inside the built frontend."""
+    if "\\" in requested_path:
+        return None
     root_path = os.path.realpath(root)
     candidate = os.path.realpath(os.path.join(root_path, requested_path))
     try:

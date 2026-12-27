@@ -52,55 +52,32 @@ Frontend: http://localhost:5173 | API Docs: http://localhost:8000/docs
 5. Application type: Web application
 6. Add Authorized redirect URIs:
    - Local: `http://localhost:8000/api/auth/google/callback`
-   - Production: `https://your-backend.railway.app/api/auth/google/callback`
+   - Production: `https://your-site.netlify.app/api/auth/google/callback`
 7. Copy Client ID and Client Secret to your `.env`
 
 ---
 
-## Railway Deployment
+## Netlify deployment
 
-### Prerequisites
-- Railway account at https://railway.com with an available deployment allowance
-- GitHub repository with this code pushed
+Netlify serves React and proxies API requests to a separate FastAPI container.
+The root Dockerfile remains usable for a standalone deployment.
 
-### Steps
-
-1. Push code to GitHub
-
-2. Go to https://railway.app/new and choose **Deploy from GitHub repo**. Select this
-   repository. Railway uses the root `Dockerfile`, which builds the frontend and
-   serves it from the FastAPI application as one web service. Do not set a root
-   directory or override the start command.
-
-3. Add PostgreSQL from **+ New > Database > PostgreSQL**.
-
-4. In the web service's **Variables** tab, add:
-     ```
-     DATABASE_URL=${{Postgres.DATABASE_URL}}
-     JWT_SECRET_KEY=<generated 64-char hex>
-     APP_ENV=production
-     COOKIE_SECURE=true
-     ```
-   Use Railway's reference-variable picker for `DATABASE_URL`; its service name
-   may differ from `Postgres`. Generate the JWT secret with
-   `python -c "import secrets; print(secrets.token_hex(32))"`. Never commit it.
-   Add `GROQ_API_KEY` if you want Groq-backed AI responses. Enter production
-   variables directly in Railway; the example `.env` contains local defaults.
-
-5. Deploy, then open **Settings > Networking** for the web service and generate
-   a public domain. Confirm `https://<your-domain>/health` returns `200`.
-
-6. Add the public URL to the web service variables, then redeploy:
-   ```
-   FRONTEND_URL=https://<your-domain>
-   CORS_ORIGINS=https://<your-domain>
-   ```
-   The frontend and API share this domain, so no `VITE_API_URL` is needed.
-
-7. If Google sign-in is enabled, also add `GOOGLE_CLIENT_ID`,
-   `GOOGLE_CLIENT_SECRET`, and
-   `GOOGLE_REDIRECT_URI=https://<your-domain>/api/auth/google/callback`. Add the
-   same callback URL in Google Cloud Console.
+1. Provision PostgreSQL. Build the root Dockerfile on a Python container host
+   with a public HTTPS endpoint. Set `DATABASE_URL`, a stable `JWT_SECRET_KEY`
+   generated with `python -c "import secrets; print(secrets.token_hex(32))"`,
+   `APP_ENV=production` and `COOKIE_SECURE=true`. The entrypoint runs migrations.
+   Keep database credentials, signing keys and optional Groq and Google secrets
+   on the backend. Verify `/api/health/ready` before connecting the frontend.
+2. Import the GitHub repository into Netlify. Keep the root `netlify.toml`
+   settings. Set the build variable `API_ORIGIN` to the backend HTTPS origin
+   (for example `https://api.example.com`) without a path. Leave `VITE_API_URL`
+   unset. Use a separate test backend for untrusted previews or disable them.
+3. Set backend `FRONTEND_URL` and `CORS_ORIGINS` to the exact public Netlify
+   origin. For Google login, register the Netlify site URL followed by
+   `/api/auth/google/callback` in Google Cloud and as `GOOGLE_REDIRECT_URI`.
+4. Deploy and check `/api/health/ready` through Netlify. Rebuild whenever the
+   backend origin changes. The build writes proxy rules before the React
+   fallback in `dist/_redirects`.
 
 ### Release verification
 

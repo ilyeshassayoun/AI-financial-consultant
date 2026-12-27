@@ -1,5 +1,6 @@
 import typing
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
+from dependencies import require_llm_access
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from analysis import run_full_analysis as _run_full_analysis
@@ -40,7 +41,7 @@ def _chat_context(profile: ClientProfile, analysis: dict) -> str:
     ])
 
 
-@router.post("/consultant/insight")
+@router.post("/consultant/insight", dependencies=[Depends(require_llm_access)])
 @limiter.limit(settings.RATE_LIMIT_CHAT)
 async def consultant_insight(request: Request, payload: ConsultantInsightRequest) -> typing.Any:
     analysis = await run_in_threadpool(_run_full_analysis, payload.profile)
@@ -71,7 +72,7 @@ async def chat_stream_endpoint(request: Request, chat_request: ChatRequest) -> t
     )
 
 
-@router.post("/chat", response_model=ChatResponse)
+@router.post("/chat", dependencies=[Depends(require_llm_access)], response_model=ChatResponse)
 @limiter.limit(settings.RATE_LIMIT_CHAT)
 async def chat_endpoint(request: Request, chat_request: ChatRequest) -> ChatResponse:
     analysis = await run_in_threadpool(_run_full_analysis, chat_request.profile)

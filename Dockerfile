@@ -34,5 +34,5 @@ EXPOSE 8000
 
 WORKDIR /app/backend
 
-# Run with resilient entrypoint supporting dynamic PORT on Railway
+# Run with resilient entrypoint supporting dynamic PORT
 CMD ["/bin/sh", "entrypoint.sh"]
